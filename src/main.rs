@@ -29,12 +29,12 @@ impl LibinputInterface for Interface {
 }
 
 fn main() {
-    let version = "0.3.2";
+    let version = "0.4.0";
     println!("tpnoisie v{}", version);
 
     let multiplier = 6.0;
 
-    let volume_adjustment: f32 = -96.0;
+    let default_volume_adjustment: f32 = 8.0;
 
     let args = std::env::args().collect::<Vec<_>>();
 
@@ -83,7 +83,13 @@ fn main() {
         std::process::exit(1);
     }
 
-    let audio_type = args.get(3).unwrap_or(&"wav".to_string()).to_lowercase();
+    let audio_type = args
+        .get(3)
+        .unwrap_or_else(|| {
+            println!("No audio type provided (wav or ogg).");
+            std::process::exit(1);
+        })
+        .to_lowercase();
 
     if audio_type != "wav" && audio_type != "ogg" {
         println!(
@@ -92,6 +98,13 @@ fn main() {
         );
         std::process::exit(1);
     }
+
+    let volume_adjustment = default_volume_adjustment
+        + args
+            .get(4)
+            .unwrap_or(&"0".to_string())
+            .parse::<f32>()
+            .unwrap_or(0.0);
 
     for i in 0..=9 {
         if !std::fs::exists(format!("{}/{}.{}", audio_path, i, audio_type)).unwrap_or(false) {

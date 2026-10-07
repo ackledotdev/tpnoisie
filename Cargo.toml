@@ -1,6 +1,6 @@
 [package]
 name = "tpnoisie"
-version = "0.3.2"
+version = "0.4.0"
 edition = "2024"
 
 [dependencies]
@@ -9,5 +9,5 @@ evdev = "0.13.2"
 format_table = "0.1.1"
 input = "0.9.1"
 kira = "0.10.8"
-libc = "0.2.186"
+libc = "0.2.190"
 rand = "0.10"
